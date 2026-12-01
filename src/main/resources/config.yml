@@ -1,0 +1,161 @@
+# ============================================================
+#  LobbyParkour - konfiguracja
+#  Kolory: &a, &6 itd. oraz hex w formacie &#RRGGBB
+# ============================================================
+
+settings:
+  timezone: "Europe/Warsaw"        # strefa czasowa do resetow dziennych/tygodniowych/miesiecznych
+  default-category: seasonal       # seasonal | daily | weekly | monthly (domyslna zakladka)
+  refresh-seconds: 5               # co ile sekund odswiezac cache topki z bazy
+  min-time-ms: 3000                # krotszy czas = uznany za blad/cheat i NIE jest zapisywany (0 = wylaczone)
+  disable-flight: true             # wylacz latanie na czas biegu (i przywroc po biegu)
+  teleport-to-lobby-after-finish: true   # po mecie teleportuj na lobby (/parkour setlobby)
+
+season:
+  length-days: 30                  # dlugosc sezonu w dniach (po uplywie topka sezonowa sie resetuje)
+
+detection:
+  radius: 0.0                      # 0 = start/checkpointy/meta dzialaja na dokladnym bloku (plyta naciskowa)
+                                   # >0 = promien w blokach wokol bloku
+
+respawn:
+  fall-depth: 10                   # ile blokow ponizej NAJNIZSZEGO punktu trasy uznajemy za upadek
+  # min-y: 50                      # (opcjonalnie) wlasna wysokosc Y, ponizej ktorej gracz wraca na checkpoint
+  liquids: [LAVA]                  # bloki, w ktorych gracz wraca na checkpoint (np. [LAVA, WATER])
+
+format:
+  time: "{seconds}s {millis}ms"                      # -> 60s 49ms
+  reset: "{days} dni, {hours} godz., {minutes} min." # -> 21 dni, 0 godz., 22 min.
+  action-bar: "&fCzas: &e{time} &f⌛ Punkt: &e{checkpoints}/{total}"
+
+categories:
+  seasonal: "Sezonowa"
+  daily: "Dzienna"
+  weekly: "Tygodniowa"
+  monthly: "Miesięczna"
+
+top:
+  chat-size: 10
+  line: "{color}{position}. &f{name} &f({time})"
+  empty-line: "{color}{position}. &f---"
+  colors:
+    "1": "&6"
+    "2": "&7"
+    "3": "&c"
+    default: "&f"
+
+placeholders:
+  no-position: "–"        # %parkour_position% gdy gracz nie ma wyniku (bez koloru)
+  empty-name: "---"        # %parkour_top_name_X% gdy brak wpisu
+  empty-time: "---"
+  no-time: "-"             # %parkour_besttime% / %parkour_time% gdy brak
+  tab-selected: "&a{name}"
+  tab-normal: "&7{name}"
+  tab-separator: " &8| "
+
+items:
+  last-checkpoint:
+    material: MUSIC_DISC_13
+    slot: 2
+    name: "&aOstatni checkpoint &7(PPM)"
+    lore: []
+  restart:
+    material: ARROW
+    slot: 4
+    name: "&aZrestartuj parkoura &7(PPM)"
+    lore: []
+  finish:
+    material: OAK_DOOR
+    slot: 6
+    name: "&aZakończ parkoura &7(PPM)"
+    lore: []
+
+sounds:                    # puste = brak dzwieku. Format: nazwa dzwieku Minecrafta
+  start: "entity.experience_orb.pickup"
+  checkpoint: "entity.player.levelup"
+  finish: "ui.toast.challenge_complete"
+  record: "entity.firework_rocket.launch"
+  fall: "entity.enderman.teleport"
+  cancel: "block.note_block.bass"
+
+# Komendy wykonywane z konsoli. Zmienne: {player} {position} {category} {time}
+rewards:
+  finish: []               # za KAZDE ukonczenie, np. - "eco give {player} 10"
+  top:                     # nagrody za miejsca przy resecie danej topki
+    seasonal:
+      "1": []              # np. - "lp user {player} permission settemp parkour.vip true 7d"
+      "2": []
+      "3": []
+    daily:
+      "1": []
+    weekly:
+      "1": []
+    monthly:
+      "1": []
+
+messages:
+  prefix: "&8[&aParkour&8] "
+  no-permission: "{prefix}&cNie masz uprawnień."
+  only-player: "{prefix}&cTa komenda jest tylko dla graczy."
+  unknown-category: "{prefix}&cNieznana kategoria. Dostępne: seasonal, daily, weekly, monthly."
+  course-not-ready: "{prefix}&cParkour nie jest jeszcze skonfigurowany."
+  cannot-start-gamemode: "{prefix}&cNie możesz rozpocząć parkoura w tym trybie gry."
+  error: "{prefix}&cWystąpił błąd, spróbuj ponownie."
+  run-started: "{prefix}&aRozpocząłeś parkoura! Powodzenia."
+  checkpoint-reached: "{prefix}&aZaliczono checkpoint &e{current}&a/&e{total}&a."
+  checkpoint-skipped: "{prefix}&cPominąłeś checkpoint! Wróć i zalicz go po kolei."
+  finish-missing: "{prefix}&cMusisz zaliczyć wszystkie checkpointy! (&e{current}&c/&e{total}&c)"
+  finished: "{prefix}&aUkończyłeś parkoura w czasie &e{time}&a!"
+  finish-too-fast: "{prefix}&cTwój czas jest podejrzanie krótki, wynik nie został zapisany."
+  new-record: "{prefix}&6&lNowy rekord! &7(poprzedni: &e{previous}&7)"
+  not-record: "{prefix}&7Twój rekord sezonowy: &e{best}"
+  finished-position: "{prefix}&7Twoja pozycja w topce sezonowej: &e#{position}"
+  run-cancelled: "{prefix}&cZakończyłeś parkoura. Wynik nie został zapisany."
+  run-restarted: "{prefix}&aParkour zrestartowany."
+  run-fell: "{prefix}&cSpadłeś! Wracasz na ostatni checkpoint."
+  cancelled-fly: "{prefix}&cLatanie jest zabronione! Parkour przerwany."
+  cancelled-teleport: "{prefix}&cTeleportacja przerwała parkoura."
+  cancelled-gamemode: "{prefix}&cZmiana trybu gry przerwała parkoura."
+  not-running: "{prefix}&cNie jesteś w trakcie parkoura."
+  category-changed: "{prefix}&7Wybrano topkę: &e{category}"
+  top-header: "&e&lTopka czasu parkoura &7({category})"
+  top-position: "&7Twoja pozycja: &e{position}"
+  top-reset: "&7Reset topki za: &e{time}"
+  best-line: "&7{category}: &e{time} &7(miejsce &e{position}&7)"
+  best-header: "&e&lTwoje wyniki"
+  set-start: "{prefix}&aUstawiono start parkoura."
+  set-end: "{prefix}&aUstawiono metę parkoura."
+  set-lobby: "{prefix}&aUstawiono lobby (miejsce powrotu po parkourze)."
+  checkpoint-added: "{prefix}&aDodano checkpoint &e#{number}&a."
+  checkpoint-removed: "{prefix}&aUsunięto checkpoint &e#{number}&a."
+  checkpoint-invalid: "{prefix}&cNieprawidłowy numer checkpointa."
+  checkpoints-cleared: "{prefix}&aUsunięto wszystkie checkpointy."
+  checkpoint-list: "&7Checkpoint &e#{number}&7: &f{world} {x} {y} {z}"
+  reset-done: "{prefix}&aZresetowano topkę: &e{category}&a."
+  reset-all-done: "{prefix}&aZresetowano wszystkie topki."
+  player-deleted: "{prefix}&aUsunięto wyniki gracza &e{player}&a."
+  player-not-found: "{prefix}&cNie znaleziono gracza &e{player}&c w bazie wyników."
+  season-set: "{prefix}&aSezon zakończy się za &e{days} &adni."
+  reloaded: "{prefix}&aPrzeładowano konfigurację."
+  usage: "{prefix}&cUżycie: &e{usage}"
+  info-line: "&7{key}: &f{value}"
+  help-player:
+    - "&e&lParkour &7- komendy"
+    - "&e/parkour top [kategoria] &7- pokaż topkę"
+    - "&e/parkour category <kategoria> &7- wybierz zakładkę topki"
+    - "&e/parkour best &7- twoje wyniki"
+    - "&e/parkour leave &7- przerwij parkoura"
+  help-admin:
+    - "&c&lAdmin:"
+    - "&e/parkour setstart &7- ustaw start (stań na płycie)"
+    - "&e/parkour setend &7- ustaw metę"
+    - "&e/parkour setlobby &7- ustaw miejsce powrotu"
+    - "&e/parkour addcheckpoint &7- dodaj checkpoint"
+    - "&e/parkour removecheckpoint <nr> &7- usuń checkpoint"
+    - "&e/parkour listcheckpoints &7- lista checkpointów"
+    - "&e/parkour clearcheckpoints &7- usuń wszystkie checkpointy"
+    - "&e/parkour reset <kategoria|all> &7- reset topki"
+    - "&e/parkour delete <gracz> &7- usuń wyniki gracza"
+    - "&e/parkour season <dni> &7- ustaw koniec sezonu za X dni"
+    - "&e/parkour info &7- status parkoura"
+    - "&e/parkour reload &7- przeładuj config"

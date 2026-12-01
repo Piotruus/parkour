@@ -1,0 +1,15 @@
+name: LobbyParkour
+version: 1.0.0
+main: pl.lobbyparkour.ParkourPlugin
+api-version: "1.21"
+description: Parkour na lobby z topka czasu (sezonowa/dzienna/tygodniowa/miesieczna) i placeholderami PlaceholderAPI
+softdepend: [PlaceholderAPI]
+commands:
+  parkour:
+    description: Komenda parkoura
+    usage: /<command> help
+    aliases: [pk]
+permissions:
+  parkour.admin:
+    description: Dostep do komend administracyjnych parkoura
+    default: op
